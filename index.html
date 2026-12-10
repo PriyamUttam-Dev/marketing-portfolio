@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23232220%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-size=%2716%27 font-weight=%27700%27 fill=%27%23f4efe4%27 text-anchor=%27middle%27%3EP%3C/text%3E%3C/svg%3E">
+<title>Priyam Uttam · Marketing Notebook 📣</title>
+<meta name="description" content="Priyam Uttam: marketing specialist. Lead reactivation at ~₹15 lakh a month, 5 YouTube channels at ~30 lakh views a month, LinkedIn page grown 40% in 2 months.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee;--ink:#1f1e1b;--ink2:#55524b;--ink3:#8b877d;
+  --paper:#f4efe4;--green:#2f5d45;--accent:#ff5a4e;
+  --sans:'Inter',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--serif:'Instrument Serif',Georgia,serif;--hand:'Caveat',cursive;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block}
+
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;z-index:20}
+.brand{display:flex;align-items:center;gap:14px}
+.brand b{font-family:var(--hand);font-size:30px;font-weight:700;color:var(--green);letter-spacing:.01em;line-height:1}
+.pill{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink2);background:#e9e6df;border:1px solid #d9d5cb;padding:4px 11px;border-radius:99px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.top nav{display:flex;gap:24px;font-size:14px;color:var(--ink2)}
+.top nav a,.top nav button{all:unset;cursor:pointer;transition:color .2s}
+.top nav a:hover,.top nav button:hover{color:var(--ink)}
+.top nav .swr{border:1px solid #d3cec2;border-radius:99px;padding:3px 11px;margin-top:-4px;font-size:13px}
+.top nav .swr:hover{background:#ebe7de}
+@media (max-width:820px){.top nav .swr .lg{display:none}}
+@media (max-width:640px){.top nav [data-go="6"]{display:none}.top nav .swr{padding:2px 9px;font-size:12px}}
+
+/* stage */
+.stage{position:fixed;inset:64px 0 70px}
+.scaler{position:absolute;left:50%;top:50%;transform-origin:center center}
+.book{position:relative;width:1040px;height:600px;perspective:2600px;transition:transform .9s var(--ease)}
+.book.shift-l{transform:translateX(-260px)}
+.book.shift-r{transform:translateX(260px)}
+.shadow{position:absolute;left:4%;right:4%;bottom:-34px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.18),transparent);filter:blur(6px);transition:left .9s var(--ease),right .9s var(--ease)}
+.book.shift-l .shadow{left:52%}.book.shift-r .shadow{right:52%}
+.slot{position:absolute;top:0;width:520px;height:600px}
+.slot.L{left:0}.slot.R{left:520px}
+.pg{position:absolute;inset:0;overflow:hidden;background:var(--paper);font-size:13px;color:var(--ink)}
+.slot.L .pg,.leaf .back .pg{border-radius:18px 0 0 18px;box-shadow:inset -40px 0 40px -30px rgba(0,0,0,.18)}
+.slot.R .pg,.leaf .front .pg{border-radius:0 18px 18px 0;box-shadow:inset 40px 0 40px -30px rgba(0,0,0,.18)}
+.leaf.prev .front .pg{border-radius:18px 0 0 18px;box-shadow:inset -40px 0 40px -30px rgba(0,0,0,.18)}
+.leaf.prev .back .pg{border-radius:0 18px 18px 0;box-shadow:inset 40px 0 40px -30px rgba(0,0,0,.18)}
+.pg.empty{background:none!important;box-shadow:none!important}
+.leaf{position:absolute;top:0;width:520px;height:600px;transform-style:preserve-3d;z-index:5;transition:transform .7s cubic-bezier(.3,.1,.2,1)}
+.leaf.next{left:520px;transform-origin:left center}
+.leaf.prev{left:0;transform-origin:right center}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .back{transform:rotateY(180deg)}
+.leaf::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(0,0,0,.08));opacity:0;transition:opacity .95s}
+.mobile .slot.R{display:none}
+.mobile .book{width:520px}
+.mobile .stage{inset:64px 0 90px}
+
+/* arrows + dots */
+.arrow{all:unset;position:fixed;top:50%;z-index:15;cursor:pointer;width:64px;height:40px;display:grid;place-items:center;color:var(--ink);transition:transform .3s var(--ease),opacity .3s}
+.arrow svg{width:58px;height:24px}
+.arrow.l{left:36px}.arrow.r{right:36px}
+.arrow.l:hover{transform:translateX(-5px)}.arrow.r:hover{transform:translateX(5px)}
+.arrow[disabled]{opacity:.15;pointer-events:none}
+.dots{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:15}
+.dots button{all:unset;cursor:pointer;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink2);position:relative;transition:background .3s}
+.dots button.on{background:var(--green);border-color:var(--green)}
+.dots button span{position:absolute;bottom:20px;left:50%;transform:translateX(-50%) translateY(4px);white-space:nowrap;font-family:var(--mono);font-size:11px;background:var(--ink);color:#f4efe4;padding:3px 8px;border-radius:4px;opacity:0;pointer-events:none;transition:all .2s}
+.dots button:hover span{opacity:1;transform:translateX(-50%)}
+.hint{position:fixed;bottom:24px;right:36px;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+
+/* ===== shared page bits ===== */
+.abs{position:absolute}
+.hand{font-family:var(--hand)}
+.serif{font-family:var(--serif)}
+.mono{font-family:var(--mono)}
+.sticky{position:absolute;padding:16px 16px 18px;box-shadow:0 10px 20px rgba(0,0,0,.14);font-family:var(--hand);color:#3a3528;line-height:1.15}
+.sticky .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#7d7462;margin-bottom:8px}
+.tape{position:absolute;width:74px;height:22px;background:rgba(240,232,200,.7);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pol{position:absolute;background:#fff;padding:8px 8px 30px;box-shadow:0 12px 24px rgba(0,0,0,.18)}
+.pol img{width:100%;height:100%;object-fit:cover}
+.pol .cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--hand);font-size:16px;color:#4a463c}
+.sticker{position:absolute;display:grid;place-items:center;text-align:center;border:4px solid #fff;border-radius:50%;box-shadow:0 6px 14px rgba(0,0,0,.2);font-weight:700;line-height:1.05;transition:transform .35s var(--ease)}
+.sticker:hover{transform:scale(1.08) rotate(-6deg)!important}
+.rolebox{position:absolute;border:1.5px dashed currentColor;border-radius:10px;padding:14px;font-size:12px;line-height:1.45}
+.rolebox .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;opacity:.7;display:block;margin-top:10px}
+.rolebox .k:first-child{margin-top:0}
+.rolebox ul{list-style:none}
+.rolebox li::before{content:"• "}
+.impact{position:absolute;display:flex;gap:10px}
+.impact div{background:#f7f3e8;box-shadow:0 4px 10px rgba(0,0,0,.08);padding:10px 12px;font-size:11.5px;line-height:1.4;text-align:center;color:#2b2925}
+.impact b{font-weight:700}
+.klabel{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink3)}
+.btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:7px 12px;border-radius:4px;background:#1d2a5a;color:#fff;transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.card{position:absolute;background:#fffdf8;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.16);overflow:hidden}
+
+/* entrance for stuff on freshly shown pages */
+.pop{animation:pop .7s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96) rotate(var(--r,0deg))}to{opacity:1;transform:rotate(var(--r,0deg))}}
+.rot{transform:rotate(var(--r,0deg))}
+.dl1{animation-delay:.15s}.dl2{animation-delay:.3s}.dl3{animation-delay:.45s}.dl4{animation-delay:.6s}.dl5{animation-delay:.75s}
+
+/* cover */
+.cover{background:#262522!important;color:#f4efe4}
+.cover .spine{position:absolute;left:0;top:0;bottom:0;width:30px;background:#1b1a18;box-shadow:inset -2px 0 0 #333}
+.cover .spine i{position:absolute;left:9px;width:12px;height:12px;border-radius:50%;background:#3a3936}
+.badge{position:absolute;width:96px;height:96px}
+.badge svg{width:100%;height:100%;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:22px;color:#262522}
+.shiplog{position:absolute;left:54px;right:34px;bottom:34px;background:#efe9da;padding:12px 14px 14px;color:#2b2925;transform:rotate(-1deg);box-shadow:0 8px 20px rgba(0,0,0,.25);clip-path:polygon(0 4%,3% 0,8% 3%,14% 0,22% 2%,30% 0,38% 3%,46% 0,55% 2%,63% 0,71% 3%,79% 0,88% 2%,95% 0,100% 3%,100% 96%,96% 100%,90% 97%,83% 100%,75% 97%,66% 100%,58% 98%,49% 100%,41% 97%,33% 100%,24% 98%,16% 100%,8% 97%,0 100%)}
+.shiplog .h{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#6b6556;margin-bottom:8px}
+.shiplog .row{display:flex;flex-wrap:wrap;gap:5px}
+.shiplog .row span{font-size:10.5px;background:#fff;border:1px solid #ddd4bf;border-radius:4px;padding:2px 7px;opacity:0;animation:pop .5s var(--ease) forwards}
+.shiplog .row span::before{content:"✓ ";color:var(--green);font-weight:700}
+
+/* id card */
+.lanyard{position:absolute;left:150px;top:-10px;width:30px;height:90px;background:repeating-linear-gradient(45deg,#2f5d45 0 8px,#3b7356 8px 16px)}
+.idcard{position:absolute;left:70px;top:70px;width:190px;background:#fff;border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,.2);padding:12px;transform-origin:50% -60px;animation:swing 4s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2.5deg)}}
+.idcard .org{font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px}
+.idcard .org i{width:14px;height:14px;border-radius:3px;background:var(--accent)}
+.idcard .ph{margin-top:10px;height:170px;border-radius:6px;overflow:hidden;background:#2f5d45}
+.idcard .ph img{width:100%;height:100%;object-fit:cover;object-position:58% 30%;transform:scale(1.35);transform-origin:58% 30%}
+.idcard h3{font-size:22px;font-weight:800;line-height:1;margin-top:12px;letter-spacing:-.02em}
+.idcard .role{display:inline-block;margin-top:8px;font-size:10px;font-weight:600;color:#fff;background:var(--green);padding:3px 7px;border-radius:3px}
+.idcard .bar{margin-top:10px;height:18px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 5px,transparent 5px 8px)}
+.circle-draw path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.2s .5s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.path{position:absolute;left:30px;right:30px;top:290px;display:flex;align-items:flex-start;justify-content:space-between;font-size:11.5px;font-weight:600;text-align:center}
+.path div{width:86px}
+.path i{display:block;font-family:var(--hand);font-weight:500;font-style:normal;font-size:15px;color:var(--ink2);line-height:1.05;margin-top:4px}
+.path .ar{width:auto;font-weight:400;color:var(--ink3);padding-top:0}
+
+/* phone */
+.phone{position:absolute;width:118px;aspect-ratio:390/844;border-radius:20px;background:#111;padding:4px;box-shadow:0 18px 30px rgba(0,0,0,.25)}
+.phone .s{position:relative;width:100%;height:100%;border-radius:16px;overflow:hidden;background:#fff}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .7s}
+.phone img.on{opacity:1}
+
+/* play */
+.grow{display:inline-block;width:var(--w);transform-origin:left;animation:grow 1.2s .4s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.settled .grow{animation:none}
+.chip{position:absolute;font-size:12px;font-weight:600;padding:6px 11px;border-radius:99px;box-shadow:0 6px 12px rgba(0,0,0,.12);white-space:nowrap}
+
+/* mobile tweaks */
+.mobile .arrow{top:auto;bottom:16px}
+.mobile .arrow.l{left:12px}.mobile .arrow.r{right:12px}
+.mobile .dots{bottom:30px}
+.mobile .hint{display:none}
+@media (max-width:820px){.top{padding:0 16px}.top nav{gap:14px;font-size:13px}.pill{display:none}}
+
+/* perf: reuse page nodes, hint the compositor, freeze loops mid-flip */
+.pw{position:absolute;inset:0}
+.warm{position:absolute;left:0;top:0;width:520px;height:600px;opacity:0;pointer-events:none;z-index:-1}
+.warm .pw{animation-play-state:paused}
+.pg{contain:layout paint}
+.leaf{will-change:transform}
+.leaf *{animation-play-state:paused!important}
+.settled .pop,.settled .shiplog .row span{animation:none!important;opacity:1!important}
+.settled .pop{transform:rotate(var(--r,0deg))}
+.settled .circle-draw path,.settled .circle-draw{animation:none!important;stroke-dashoffset:0!important}
+
+/* case-study bookmark + links */
+.bmk{all:unset;position:absolute;top:0;z-index:6;width:42px;height:156px;cursor:pointer;background:#1d2a5a;color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,50% 90%,0 100%);display:flex;justify-content:center;padding-top:16px;box-sizing:border-box;transform:translateY(-14px);transition:transform .35s var(--ease),background .25s}
+.bmk span{writing-mode:vertical-rl;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;white-space:nowrap}
+.bmk:hover,.bmk:focus-visible{transform:translateY(0);background:#2a3c80}
+.bmk::after{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:linear-gradient(rgba(0,0,0,.25),transparent)}
+.cslink{all:unset;cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;border-bottom:1px solid currentColor;opacity:.85;transition:opacity .2s}
+.cslink:hover{opacity:1}
+.impact [data-case]{cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}
+.impact [data-case]:hover{transform:translateY(-3px);box-shadow:0 8px 16px rgba(0,0,0,.12)}
+.impact [data-case] em{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;color:#3355cc;margin-top:5px;letter-spacing:.05em}
+
+/* case-study reader */
+.cs{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(31,30,27,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.cs.open{opacity:1;pointer-events:auto}
+.sheet{position:relative;width:min(940px,94vw);height:min(88vh,880px);background:#fffdf8;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.35);display:grid;grid-template-columns:200px 1fr;overflow:hidden;transform:translateY(30px) scale(.98);transition:transform .45s var(--ease)}
+.cs.open .sheet{transform:none}
+.tabs{background:#f4efe4;border-right:1px solid #e5dfd0;padding:22px 0;overflow:auto}
+.tabs .t{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink3);padding:0 18px 12px}
+.tabs button{all:unset;display:block;box-sizing:border-box;width:100%;cursor:pointer;padding:9px 18px;font-size:13px;color:var(--ink2);border-left:3px solid transparent;transition:background .2s}
+.tabs button b{font-weight:500}
+.tabs button small{display:block;font-size:10.5px;color:var(--ink3);margin-top:1px}
+.tabs button:hover{background:rgba(255,255,255,.5)}
+.tabs button.on{background:#fffdf8;color:var(--ink);border-left-color:var(--accent)}
+.csbody{overflow:auto;padding:44px 54px 64px;overscroll-behavior:contain}
+.x{all:unset;position:absolute;top:14px;right:16px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:18px;color:var(--ink2);background:#f4efe4;transition:background .2s}
+.x:hover{background:#e9e2d1}
+.ck{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent)}
+.csbody h1{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1;margin-top:8px;letter-spacing:-.01em}
+.csbody .line{font-size:17px;line-height:1.5;color:var(--ink2);margin-top:10px;max-width:580px}
+.cslinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.cslinks a{font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:6px 11px;border-radius:4px;background:#1d2a5a;color:#fff}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:24px;padding:16px 18px;border:1.5px dashed #cfc6b2;border-radius:10px;font-size:13px;line-height:1.45}
+.meta span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink3);display:block;margin-bottom:3px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.glance div{background:#f4efe4;padding:14px 16px;border-radius:8px}
+.glance b{font-family:var(--serif);font-size:32px;font-weight:400;display:block;line-height:1}
+.glance span{font-size:12px;color:var(--ink2)}
+.sec2{margin-top:38px}
+.sec2 h2{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink3);font-weight:500;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.sec2 h2::after{content:"";flex:1;border-top:1px dashed #d9d1bf}
+.sec2 p{font-size:15px;line-height:1.7;color:#33312c;max-width:660px;margin-bottom:10px}
+.sec2 ul.b{list-style:none;display:grid;gap:8px;max-width:660px}
+.sec2 ul.b li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.6;color:#33312c}
+.sec2 ul.b li::before{content:"–";position:absolute;left:0;color:var(--ink3)}
+.insight{background:#f7f0a6;padding:18px 22px;font-family:var(--hand);font-size:25px;line-height:1.2;color:#3a3528;transform:rotate(-.6deg);box-shadow:0 8px 18px rgba(0,0,0,.08);max-width:640px}
+.dec{display:grid;gap:12px;max-width:700px}
+.dec > div{border:1px solid #e8e1d1;border-radius:10px;padding:14px 18px;background:#fff}
+.dec h3{font-size:15px;font-weight:600}
+.dec h3 i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--accent);margin-right:10px}
+.dec p{font-size:14px;line-height:1.6;margin:5px 0 0}
+.dec .to{font-size:13px;color:var(--ink2);margin-top:8px}
+.dec .to b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#a0522d;font-weight:500;margin-right:8px}
+.lesson{font-family:var(--hand);font-size:26px!important;line-height:1.2!important;color:var(--green)!important}
+.nextcs{all:unset;cursor:pointer;margin-top:44px;display:block;padding:16px 18px;border-radius:10px;background:#262522;color:#f4efe4;font-size:14px;transition:transform .25s var(--ease)}
+.nextcs:hover{transform:translateY(-2px)}
+.nextcs b{font-weight:600}
+body.cs-on .arrow,body.cs-on .dots{visibility:hidden}
+
+/* now playing */
+.np{position:absolute;display:flex;align-items:center;gap:14px;background:#1b1a18;border:1px solid #3a3936;border-radius:14px;padding:10px 14px 10px 10px}
+.vinyl{width:62px;height:62px;border-radius:50%;flex:none;background:repeating-radial-gradient(circle,#111 0 2px,#1e1e1e 2px 4px);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.vinyl i{width:22px;height:22px;border-radius:50%;background:#ff5a4e;box-shadow:inset 0 0 0 7px #ff5a4e,inset 0 0 0 9px #1b1a18}
+.playing .vinyl{animation:spin 2.6s linear infinite}
+.np .ti{flex:1;min-width:0;color:#f4efe4}
+.np .ti span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#9a958a}
+.np .ti b{display:block;font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.05}
+.np .ti em{font-style:normal;font-size:12px;color:#bdb7a8}
+.playbtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#262522;background:#f4efe4;padding:8px 12px;border-radius:99px;transition:transform .25s var(--ease)}
+.playbtn:hover{transform:scale(1.05)}
+.playbtn svg{width:11px;height:11px}
+.playing .playbtn .pi,.playbtn .pa{display:none}
+.playing .playbtn .pa{display:block}
+.eqs{display:none;align-items:flex-end;gap:2px;height:14px}
+.eqs i{width:3px;background:#ff5a4e;border-radius:2px;animation:eq2 .9s ease-in-out infinite}
+.eqs i:nth-child(2){animation-delay:.2s}.eqs i:nth-child(3){animation-delay:.4s}
+.playing .eqs{display:flex}
+@keyframes eq2{0%,100%{height:3px}50%{height:14px}}
+.mp{position:fixed;left:24px;bottom:24px;z-index:30;display:flex;gap:12px;align-items:center;background:#1b1a18;color:#f4efe4;padding:8px 12px 8px 8px;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.3);transform:translateY(160%);transition:transform .5s var(--ease)}
+.mp.show{transform:none}
+.mp .v{width:200px;height:113px;border-radius:8px;overflow:hidden;background:#000}
+.mp .v iframe{display:block}
+.mp .ti span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#9a958a}
+.mp .ti b{font-family:var(--serif);font-size:20px;font-weight:400}
+.mp .ti em{display:block;font-style:normal;font-size:11.5px;color:#bdb7a8;margin-bottom:8px}
+.mp .x2{all:unset;cursor:pointer;position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;background:#3a3936;color:#f4efe4;display:grid;place-items:center;font-size:13px}
+.mp .playbtn{padding:6px 10px}
+@media (max-width:820px){
+  .sheet{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:92vh;width:96vw}
+  .tabs{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid #e5dfd0;padding:6px 44px 0 6px}
+  .tabs .t,.tabs button small{display:none}
+  .tabs button{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:10px 12px}
+  .tabs button.on{border-bottom-color:var(--accent)}
+  .csbody{padding:26px 20px 48px}
+  .csbody h1{font-size:42px}
+  .x{top:6px;right:6px}
+  .mp{left:12px;right:12px;bottom:auto;top:70px;transform:translateY(-180%)}
+  .mp .v{width:140px;height:79px}
+}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pop{opacity:1}.shiplog .row span{opacity:1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>priyam uttam</b><span class="pill"><i></i>Open to marketing roles 📣</span></div>
+  <nav><button data-go="2">Work</button><button data-go="5">Results</button><button data-go="6">Say hi</button><a href="resume/">Resume</a></nav>
+</header>
+
+<div class="stage" id="stage"><div class="scaler" id="scaler">
+  <div class="book" id="book">
+    <div class="shadow"></div>
+    <div class="slot L" id="L"></div>
+    <div class="slot R" id="R"></div>
+  </div>
+</div></div>
+
+<button class="arrow l" id="prev" aria-label="Previous page"><svg viewBox="0 0 58 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M56 13 C40 11, 20 13, 3 12"/><path d="M12 3 L3 12 L12 21"/></svg></button>
+<button class="arrow r" id="next" aria-label="Next page"><svg viewBox="0 0 58 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 11 C18 13, 38 11, 55 12"/><path d="M46 3 L55 12 L46 21"/></svg></button>
+<div class="dots" id="dots"></div>
+<div class="hint">← → to flip</div>
+
+<div class="cs" id="cs" role="dialog" aria-modal="true" aria-label="Case study" aria-hidden="true">
+  <div class="sheet">
+    <button class="x" id="csx" aria-label="Close case study">✕</button>
+    <nav class="tabs" id="cstabs" aria-label="All case studies"></nav>
+    <article class="csbody" id="csbody"></article>
+  </div>
+</div>
+<div class="mp" id="mp" aria-label="Now playing">
+  <div class="v"><div id="ytp"></div></div>
+  <div class="ti"><span>ON REPEAT</span><b>you.</b><em>pryme!</em>
+    <button class="playbtn" data-song><svg class="pi" viewBox="0 0 10 10"><path d="M1 0 L10 5 L1 10Z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 10 10"><path d="M1 0h3v10H1zM6 0h3v10H6z" fill="currentColor"/></svg><span class="lbl">Play</span></button>
+  </div>
+  <button class="x2" id="mpx" aria-label="Close player">✕</button>
+</div>
+<script>
+
+const P = 'photos/';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- pages (each 520 × 600) ---------- */
+const pages = {
+cover: () => `
+<div class="pg cover">
+  <div class="spine">${[60,140,220,300,380,460,540].map(t=>`<i style="top:${t}px"></i>`).join('')}</div>
+  <div class="sticky pop" style="--r:-3deg;left:66px;top:70px;width:210px;height:170px;background:#f7f0a6"><span class="tape" style="left:60px;top:-12px;transform:rotate(4deg)"></span><span class="serif" style="font-size:27px;line-height:1.05;color:#262522">Views, leads, revenue. I grow all three. 📈</span></div>
+  <div class="pop dl1" style="--r:4deg;position:absolute;left:214px;top:56px;background:#b9c9f0;color:#1d2a5a;padding:8px 12px;font-family:var(--hand);font-size:19px;box-shadow:0 6px 12px rgba(0,0,0,.2)">content × performance</div>
+  <div class="sticker pop dl2" style="--r:-8deg;left:296px;top:150px;width:96px;height:96px;background:#ffe7a3;color:#262522;font-size:12px"><span style="font-size:22px">☕</span>chai<br>powered</div>
+  <div class="sticker pop dl3" style="--r:10deg;left:410px;top:40px;width:78px;height:78px;background:#ff5a4e;color:#fff;font-size:30px">📣</div>
+  <div class="pop dl2" style="--r:-4deg;position:absolute;left:80px;top:270px;width:86px;height:104px;background:#fff;padding:5px;box-shadow:0 6px 12px rgba(0,0,0,.25)"><div style="height:100%;border:2px dashed #c8b98f;display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:9px;color:#6b6556;background:linear-gradient(#cfe0f0,#f3e3c8)"><span style="font-size:20px">📍</span>GURGAON<br>122 001</div></div>
+  <div class="pop dl3" style="--r:2deg;position:absolute;left:200px;top:262px;width:250px;background:#d7b8f0;padding:14px 14px 16px;box-shadow:0 10px 20px rgba(0,0,0,.25);color:#2a1f3a">
+    <div style="font-size:14px;margin-bottom:8px">what I bring:</div>
+    ${['💰&nbsp; Performance marketing','🔁&nbsp; Lead reactivation','📺&nbsp; YouTube channel growth','💼&nbsp; LinkedIn + Instagram'].map(s=>`<div style="background:rgba(255,255,255,.55);border-radius:99px;padding:3px 10px;font-size:11px;margin-top:5px">${s}</div>`).join('')}
+  </div>
+  <div class="badge pop dl4" style="left:404px;top:150px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#f4efe4"/><defs><path id="c" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text font-family="Geist Mono" font-size="9.6" fill="#262522"><textPath href="#c" textLength="220" lengthAdjust="spacing">VIEWS A MONTH • VIEWS A MONTH •</textPath></text></svg><b>30L</b></div>
+  <div class="shiplog pop dl4"><div class="h"><span>growth log 📈</span><span>always tracking</span></div><div class="row">
+    ${['₹15L / month from reactivation','7–15% conversion','~30L views / month','Skills Academy ~100x','LinkedIn 5K → 7K'].map((s,i)=>`<span style="animation-delay:${.9+i*.12}s">${s}</span>`).join('')}
+  </div></div>
+  <div class="abs hand" style="right:18px;top:12px;font-size:20px;color:#f4efe4;opacity:.8;transform:rotate(6deg)">flip me ↘</div>
+</div>`,
+
+id: () => `
+<div class="pg">
+  <div class="lanyard"></div>
+  <div class="idcard">
+    <div class="org"><i></i>Adda247</div>
+    <div class="ph"><img src="${P}me.jpg" alt="Priyam Uttam"></div>
+    <h3>Priyam<br>Uttam</h3>
+    <span class="role">Marketing Specialist</span>
+    <div class="bar"></div>
+  </div>
+  <div class="abs hand" style="left:62px;top:520px;font-size:21px;color:var(--green)">Hi! Thanks for tuning in. 📺</div>
+  <div class="pol pop dl2" style="--r:6deg;left:320px;top:250px;width:150px;height:186px"><img src="${P}candid-1.jpg" alt=""><span class="cap">content day 🎬</span></div>
+  <span class="tape" style="left:358px;top:238px;transform:rotate(-6deg)"></span>
+</div>`,
+
+about: () => `
+<div class="pg">
+  <div class="klabel" style="left:0;right:0;top:86px;text-align:center">ABOUT ME</div>
+  <div class="abs serif" style="left:0;right:0;top:140px;text-align:center;font-size:42px;line-height:1">I'm a <span style="position:relative;display:inline-block">marketer<svg class="circle-draw" viewBox="0 0 170 70" style="position:absolute;left:-14px;top:-12px;width:180px;height:70px;overflow:visible"><path d="M90 6 C30 2, 2 20, 10 40 C18 62, 120 66, 154 44 C176 28, 150 6, 84 8" fill="none" stroke="#ff5a4e" stroke-width="2.2" stroke-linecap="round"/></svg></span> 📣</div>
+  <div class="abs hand pop dl3" style="left:330px;top:82px;width:170px;font-size:18px;line-height:1;color:var(--green);transform:rotate(-6deg)">the kind who tracks revenue ↙</div>
+  <p class="abs" style="left:70px;right:70px;top:206px;text-align:center;font-size:14px;line-height:1.6;color:var(--ink2)">I take channels nobody's watching and leads nobody's calling, and turn them into views and revenue.</p>
+  <div class="path">
+    <div>🎬 Content<i>(what to post)</i></div><span class="ar">→</span>
+    <div>👥 Audience<i>(who's watching)</i></div><span class="ar">→</span>
+    <div>📊 Data<i>(what worked)</i></div><span class="ar">→</span>
+    <div>💰 Revenue<i>(what it earned)</i></div>
+  </div>
+  <p class="abs" style="left:0;right:0;top:420px;text-align:center;font-size:14px">Want proof? <button data-go="2" style="all:unset;cursor:pointer;font-weight:600;border-bottom:2px solid var(--ink)">Turn the page. 👉</button></p>
+</div>`,
+
+ytL: () => `
+<div class="pg" style="background:#fbe4e1;color:#5a1712">
+  <div class="abs mono" style="left:44px;top:34px;font-size:10.5px;letter-spacing:.1em;color:#a8574d">ADDA247 · YOUTUBE</div>
+  <div class="abs serif" style="left:44px;top:52px;font-size:44px;line-height:1">5 YouTube channels</div>
+  <div class="abs hand" style="left:46px;top:100px;font-size:19px;color:#c0392b;transform:rotate(-2deg)">one person, five audiences ▶️</div>
+  <button class="bmk" data-case="yt-network" style="right:22px" aria-label="Read case study"><span>READ CASE STUDY ↗</span></button>
+  <div class="abs" style="left:44px;right:44px;top:146px;display:grid;gap:8px">
+    ${[
+      ['AS','Adda247 Skills','the main channel',''],
+      ['SA','Adda247 Skills Academy','revived 🔥','2.5–3L views/mo'],
+      ['PI','PrepInsta','restarted 🔁','~3L views/mo'],
+      ['OD','Adda247 Skills Odia','regional 🗣️','Odia'],
+      ['MR','Adda247 Marathi','regional 🗣️','Marathi'],
+    ].map(([a,n,t,s],i)=>`<div class="pop" style="animation-delay:${.15+i*.1}s;display:flex;align-items:center;gap:12px;background:#fff;border-radius:10px;padding:9px 12px;box-shadow:0 4px 10px rgba(90,23,18,.08)"><span style="width:36px;height:36px;border-radius:50%;background:#ff0033;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none">${a}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:13px;color:#2b1310">${n}</b><span style="font-size:11.5px;color:#8a4a42">${t}</span></span>${s?`<span class="mono" style="font-size:10.5px;background:#fbe4e1;color:#a8261b;padding:3px 8px;border-radius:99px;white-space:nowrap">${s}</span>`:''}</div>`).join('')}
+  </div>
+  <div class="abs pop dl5" style="left:44px;right:44px;top:500px;background:#2b1310;color:#fff;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:13px"><span style="font-size:22px">📺</span><span><b>~30 lakh views a month</b>, all five channels combined</span></div>
+</div>`,
+
+ytR: () => `
+<div class="pg" style="background:#fbe4e1;color:#5a1712">
+  <div class="abs mono" style="left:44px;top:34px;font-size:10.5px;letter-spacing:.1em;color:#a8574d">REVIVALS · TWO DEAD CHANNELS</div>
+  <div class="abs serif" style="left:44px;top:52px;font-size:40px;line-height:1">Back from the dead 🔥</div>
+  <button class="bmk" data-case="skills-academy" style="right:22px" aria-label="Read case study"><span>READ CASE STUDY ↗</span></button>
+  <div class="card" style="left:44px;top:120px;width:432px;height:180px;padding:18px 22px;background:#fffdf8">
+    <div class="mono" style="font-size:10px;color:#8b877d;letter-spacing:.08em">ADDA247 SKILLS ACADEMY · MONTHLY VIEWS</div>
+    <div style="margin-top:20px;display:grid;grid-template-columns:120px 1fr;gap:20px 12px;align-items:center;font-size:12.5px">
+      <span>Before 😴<br><span style="font-size:10.5px;color:#8b877d">dead for 1 year</span></span><span style="display:flex;align-items:center;gap:8px"><i class="grow" style="--w:2%;height:26px;background:#c9c3b4;border-radius:4px"></i><b>2–3K</b></span>
+      <span>After 1.5 months 🚀</span><span style="display:flex;align-items:center;gap:8px"><i class="grow" style="--w:50%;height:26px;background:linear-gradient(90deg,#c0392b,#ff5a4e);border-radius:4px"></i><b>2.5–3L</b></span>
+    </div>
+  </div>
+  <div class="sticker pop dl3" style="--r:-10deg;left:384px;top:196px;width:86px;height:86px;background:#2b1310;color:#fff;font-size:21px;line-height:1">~100x<span style="font-size:9.5px;font-weight:600;display:block">in 6 weeks</span></div>
+  <div class="card pop dl2" style="--r:1deg;left:44px;top:322px;width:432px;height:120px;padding:16px 22px;background:#fffdf8;display:flex;align-items:center;gap:18px">
+    <svg viewBox="0 0 150 70" style="width:150px;height:70px;flex:none;overflow:visible"><path d="M2 64 L50 63 C80 60, 95 30, 115 16 S 140 6, 148 4" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round" style="stroke-dasharray:220;stroke-dashoffset:220;animation:draw 1.6s .6s forwards"/><circle cx="148" cy="4" r="4.5" fill="#ff5a4e"/></svg>
+    <div><div class="mono" style="font-size:10px;color:#8b877d;letter-spacing:.08em">PREPINSTA 🔁</div><div class="serif" style="font-size:24px;line-height:1.1;color:#1f1e1b;margin-top:4px">dormant → ~3 lakh views a month</div></div>
+  </div>
+  <div class="impact" style="left:44px;right:44px;top:468px">
+    <div class="pop dl2" style="flex:1">💀 → 🔥<br><b>Dead 1 year</b>, alive again</div>
+    <div class="pop dl3" style="flex:1">📅<br><b>1.5 months</b> to turn it around</div>
+    <div class="pop dl4" style="flex:1">✌️<br><b>Same playbook</b>, twice</div>
+  </div>
+</div>`,
+
+liL: () => `
+<div class="pg" style="background:#dde3f3;color:#1d2a5a">
+  <div class="abs mono" style="left:44px;top:34px;font-size:10.5px;letter-spacing:.1em;color:#5a6a9a">ADDA247 · LINKEDIN</div>
+  <div class="abs serif" style="left:44px;top:52px;font-size:46px;line-height:1">LinkedIn 💼</div>
+  <button class="bmk" data-case="linkedin" style="right:22px" aria-label="Read case study"><span>READ CASE STUDY ↗</span></button>
+  <div class="card" style="left:44px;top:130px;width:432px;height:170px;padding:22px 24px">
+    <div class="mono" style="font-size:10px;color:#8b877d;letter-spacing:.08em">COMPANY PAGE FOLLOWERS</div>
+    <div class="serif" style="font-size:52px;line-height:1;margin-top:10px;color:#1f1e1b">5,000 <span style="color:#3355cc">→ 7,000+</span></div>
+    <div style="margin-top:14px;height:10px;border-radius:99px;background:#e6e9f3;overflow:hidden"><i class="grow" style="--w:100%;display:block;height:100%;background:linear-gradient(90deg,#9fb0e0 0 71%,#0a66c2 71%)"></i></div>
+    <div style="font-size:12px;color:#55524b;margin-top:8px"><b>+40%</b> in just <b>2 months</b> 🚀</div>
+  </div>
+  <div class="card pop dl1" style="--r:-1deg;left:44px;top:326px;width:432px;height:150px;padding:20px 24px">
+    <div class="mono" style="font-size:10px;color:#8b877d;letter-spacing:.08em">IMPRESSIONS · LAST 2 MONTHS</div>
+    <div style="margin-top:14px;display:grid;grid-template-columns:70px 1fr;gap:10px 12px;align-items:center;font-size:12px">
+      <span>Usual</span><i class="grow" style="--w:45%;display:block;height:18px;border-radius:4px;background:#c9cfe2"></i>
+      <span>Now 👀</span><i class="grow" style="--w:90%;display:block;height:18px;border-radius:4px;background:#0a66c2"></i>
+    </div>
+  </div>
+  <div class="sticker pop dl3" style="--r:8deg;left:404px;top:300px;width:84px;height:84px;background:#0a66c2;color:#fff;font-size:26px">2x</div>
+  <div class="abs hand" style="left:46px;top:500px;font-size:20px;color:#3355cc">more people seeing Adda247, every week 📣</div>
+</div>`,
+
+liR: () => `
+<div class="pg" style="background:#dde3f3;color:#1d2a5a">
+  <div class="card pop" style="--r:2deg;left:40px;top:44px;width:270px;padding:14px;font-size:12px;color:#2b2925">
+    <div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:6px;background:#ff5a4e;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px">A</span><span><b style="display:block">Adda247</b><span style="font-size:10.5px;color:#8b877d">7,000+ followers</span></span></div>
+    <div style="margin-top:10px;display:grid;gap:5px"><i style="height:7px;width:94%;background:#e6e1d4;border-radius:3px"></i><i style="height:7px;width:80%;background:#e6e1d4;border-radius:3px"></i><i style="height:7px;width:60%;background:#e6e1d4;border-radius:3px"></i></div>
+    <div style="margin-top:10px;height:90px;border-radius:6px;background:linear-gradient(135deg,#0a66c2,#3d8bd8);display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:22px">your next skill ✨</div>
+    <div style="margin-top:8px;display:flex;justify-content:space-between;color:#8b877d;font-size:11px"><span>👍❤️👏</span><span>💬 Comment · 🔁 Repost</span></div>
+  </div>
+  <div class="sticky pop dl1" style="--r:-4deg;left:330px;top:60px;width:150px;height:160px;background:#f7f0a6;font-size:19px"><span class="k">NOTE TO SELF</span>Impressions are borrowed. Followers are earned.</div>
+  <div class="abs mono" style="left:44px;top:318px;font-size:10.5px;letter-spacing:.1em;color:#5a6a9a">INSTAGRAM 📸</div>
+  <div class="abs" style="left:44px;top:340px;width:200px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+    ${['#f58529','#dd2a7b','#8134af','#515bd4','#feda77','#ff5a4e'].map((c,i)=>`<div class="pop" style="animation-delay:${.2+i*.08}s;aspect-ratio:1;border-radius:4px;background:linear-gradient(135deg,${c},#1f1e1b)"></div>`).join('')}
+  </div>
+  <p class="abs" style="left:264px;right:44px;top:344px;font-size:12.5px;line-height:1.55;color:#3d4a73">I plan and publish Instagram content too, so every platform tells the same story in its own format.</p>
+  <div class="abs" style="left:44px;top:500px;display:flex;flex-wrap:wrap;gap:6px">${['▶️ YouTube','💼 LinkedIn','📸 Instagram'].map(s=>`<span style="background:#fff;border-radius:99px;padding:4px 11px;font-size:12px;box-shadow:0 3px 8px rgba(0,0,0,.06)">${s}</span>`).join('')}</div>
+</div>`,
+
+campL: () => `
+<div class="pg" style="background:#fff0d4;color:#4a3412">
+  <div class="abs mono" style="left:44px;top:34px;font-size:10.5px;letter-spacing:.1em;color:#a0712d">PERFORMANCE MARKETING · ADDA247</div>
+  <div class="abs serif" style="left:44px;top:52px;font-size:44px;line-height:1">Lead reactivation 🔁</div>
+  <div class="abs hand" style="left:46px;top:100px;font-size:19px;color:#b5651d;transform:rotate(-2deg)">cold leads in, paying customers out</div>
+  <button class="bmk" data-case="reactivation" style="right:22px" aria-label="Read case study"><span>READ CASE STUDY ↗</span></button>
+  <div class="abs" style="left:44px;width:432px;top:146px;display:grid;gap:7px;justify-items:center">
+    ${[['🧊','Cold and dead leads',432,'#e9d9b8'],['📲','WhatsApp + email campaigns',372,'#f2c97d'],['💬','Leads re-engage',308,'#f0a64a'],['💰','Paying customers',240,'#d9822b']].map(([e,t,w,c],i)=>`<div class="pop" style="animation-delay:${.15+i*.12}s;width:${w}px;height:46px;background:${c};border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;color:#3a260c;box-shadow:0 4px 10px rgba(0,0,0,.06)"><span style="font-size:17px">${e}</span>${t}</div>`).join('')}
+  </div>
+  <div class="abs" style="left:44px;right:44px;top:372px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="pop dl3" style="background:#2b1d0a;color:#fff;border-radius:10px;padding:14px 16px"><div class="serif" style="font-size:40px;line-height:1">~₹15L</div><div style="font-size:12px;color:#e8d6b5;margin-top:4px">revenue every month 💰</div></div>
+    <div class="pop dl4" style="background:#fffdf8;border-radius:10px;padding:14px 16px;box-shadow:0 4px 10px rgba(0,0,0,.06)"><div class="serif" style="font-size:40px;line-height:1;color:#1f1e1b">7–15%</div><div style="font-size:12px;color:#7a5a32;margin-top:4px">of cold leads convert, monthly 🎯</div></div>
+  </div>
+  <div class="abs hand" style="left:46px;top:494px;width:430px;font-size:19px;color:#b5651d;transform:rotate(-1deg)">run together with our performance marketing team 🤝</div>
+</div>`,
+
+campR: () => `
+<div class="pg" style="background:#fff0d4;color:#4a3412">
+  <div class="klabel" style="left:44px;top:44px">CAMPAIGNS I RUN 📣</div>
+  <div class="card" style="left:44px;top:68px;width:432px;padding:16px 20px;background:#fffdf8">
+    <div class="mono" style="font-size:10px;color:#8b877d;letter-spacing:.08em">LEAD GEN + REVENUE FOR</div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${['💻 Tech','🏦 BFSI','🎓 Online Degree'].map(x=>`<span style="background:#fff0d4;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600">${x}</span>`).join('')}</div>
+  </div>
+  <div class="klabel" style="left:44px;top:184px">THE FULL FUNNEL</div>
+  <div class="abs" style="left:44px;right:44px;top:206px;display:flex;align-items:center;gap:4px">
+    ${[['🎯','Acquisition'],['🔁','Retargeting'],['♻️','Reactivation'],['📈','CRO']].map(([e,t],i)=>`${i?'<span style="color:#b5651d;font-size:14px">→</span>':''}<div class="pop" style="animation-delay:${.2+i*.1}s;flex:1;background:#fff;border-radius:8px;padding:10px 4px;text-align:center;font-size:11.5px;font-weight:600;box-shadow:0 4px 10px rgba(0,0,0,.06)"><div style="font-size:18px">${e}</div>${t}</div>`).join('')}
+  </div>
+  <div class="klabel" style="left:44px;top:300px">CHANNELS</div>
+  <div class="abs" style="left:44px;top:322px;display:flex;gap:8px;flex-wrap:wrap;width:240px">${['📲 WhatsApp marketing','✉️ Email marketing'].map(x=>`<span style="background:#25d366;color:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600">${x}</span>`).join('').replace('#25d366;color:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600">✉️','#1d2a5a;color:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600">✉️')}</div>
+  <div class="sticky pop dl3" style="--r:4deg;left:300px;top:300px;width:176px;height:170px;background:#f7f0a6;font-size:19px"><span class="k">NOTE TO SELF</span>A cold lead still knows who you are. Start there.</div>
+  <div class="abs hand" style="left:46px;top:420px;width:230px;font-size:19px;color:#b5651d;transform:rotate(-2deg)">paid, organic and lifecycle, all pulling the same way 🧲</div>
+</div>`,
+
+revnL: () => `
+<div class="pg" style="background:#e3efdc;color:#1f3b2c">
+  <div class="abs mono" style="left:44px;top:34px;font-size:10.5px;letter-spacing:.1em;color:#5d7a68">RESULTS · EVERY CHANNEL</div>
+  <div class="abs serif" style="left:44px;top:52px;font-size:44px;line-height:1">The scoreboard 💰</div>
+  <div class="abs hand" style="left:46px;top:100px;font-size:19px;color:#2f5d45;transform:rotate(-2deg)">numbers, not adjectives</div>
+  <div class="abs" style="left:44px;right:44px;top:146px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    ${[['~₹15L','revenue a month from lead reactivation','💰',1],['7–15%','monthly conversion on cold leads','🎯',0],['~30L','YouTube views a month, 5 channels','📺',0],['~100x','Skills Academy views in 1.5 months','🔥',0],['+40%','LinkedIn followers in 2 months','💼',0],['2x','the usual LinkedIn impressions','👀',0]].map(([n,t,e,d],i)=>`<div class="pop" style="animation-delay:${.15+i*.08}s;background:${d?'#1f3b2c':'#fffdf8'};color:${d?'#fff':'#1f1e1b'};border-radius:10px;padding:12px 14px;height:110px;box-shadow:0 4px 10px rgba(0,0,0,.06);position:relative"><span style="position:absolute;right:12px;top:10px;font-size:18px">${e}</span><div class="serif" style="font-size:36px;line-height:1">${n}</div><div style="font-size:11.5px;margin-top:6px;color:${d?'#cfe3d4':'#55524b'}">${t}</div></div>`).join('')}
+  </div>
+</div>`,
+
+revnR: () => `
+<div class="pg" style="background:#e3efdc;color:#1f3b2c">
+  <div class="klabel" style="left:44px;top:44px">WHERE THE GROWTH COMES FROM</div>
+  <div class="abs" style="left:44px;right:44px;top:68px;display:grid;gap:9px">
+    ${[['💰','Performance + lifecycle','Lead reactivation over WhatsApp and email','~₹15L/mo revenue'],['📺','Organic video','5 YouTube channels, 2 of them revived','~30L views/mo'],['💼','Brand + social','LinkedIn company page and Instagram','7,000+ followers']].map(([e,t,d,n],i)=>`<div class="pop" style="animation-delay:${.15+i*.1}s;display:flex;align-items:center;gap:12px;background:#fffdf8;border-radius:10px;padding:12px 14px;box-shadow:0 4px 10px rgba(0,0,0,.06)"><span style="font-size:22px">${e}</span><span style="flex:1"><b style="font-size:13px;display:block">${t}</b><span style="font-size:11.5px;color:#5d7a68">${d}</span></span><span class="mono" style="font-size:10.5px;background:#e3efdc;padding:4px 8px;border-radius:99px;white-space:nowrap">${n}</span></div>`).join('')}
+  </div>
+  <div class="klabel" style="left:44px;top:300px">MY TOOLKIT 🧰</div>
+  <div class="abs" style="left:44px;width:250px;top:322px;display:flex;flex-wrap:wrap;gap:6px">
+    ${['WhatsApp marketing','Email marketing','Retargeting','CRO','YouTube Studio','LinkedIn Analytics','Meta Business Suite'].map(x=>`<span style="background:#fffdf8;border:1.5px dashed #b9cdb4;border-radius:99px;padding:4px 10px;font-size:11.5px">${x}</span>`).join('')}
+  </div>
+  <div class="sticky pop dl3" style="--r:4deg;left:312px;top:318px;width:164px;height:160px;background:#ffd2c2;font-size:19px"><span class="k">RULE OF THUMB</span>If it doesn't move a number, it's decoration.</div>
+  <div class="abs hand" style="left:46px;top:530px;width:430px;font-size:19px;color:#2f5d45">views build the brand, reactivation pays the bills 😄</div>
+</div>`,
+
+endL: () => `
+<div class="pg">
+  <div class="klabel" style="left:44px;top:44px">ABOUT ME, ONE MORE TIME 👋</div>
+  <div class="pol pop" style="--r:-5deg;left:48px;top:84px;width:170px;height:214px"><img src="${P}me.jpg" alt="Priyam Uttam" style="object-position:58% 35%"><span class="cap">that's me 😎</span></div>
+  <span class="tape" style="left:96px;top:74px;transform:rotate(-4deg)"></span>
+  <div class="abs serif" style="left:244px;right:40px;top:90px;font-size:28px;line-height:1.1">Marketing Specialist at Adda247, Gurgaon.</div>
+  <p class="abs" style="left:244px;right:40px;top:170px;font-size:13px;line-height:1.6;color:var(--ink2)">I run YouTube, LinkedIn and Instagram, and work on performance campaigns that bring revenue back from cold leads. My B.Tech in CSE means I'm at home in a dashboard.</p>
+  <div class="klabel" style="left:44px;top:330px">HOW I WORK</div>
+  <div class="abs" style="left:44px;right:44px;top:352px;display:grid;gap:7px;font-size:12.5px">
+    ${['🔎&nbsp; Start with the audience, not the idea','📊&nbsp; Read the numbers every week','🧪&nbsp; Test, keep what works, drop what doesn\'t','💰&nbsp; Tie every campaign to a number that matters'].map((x,i)=>`<div class="pop" style="animation-delay:${.2+i*.1}s;background:#fffdf8;border-radius:6px;padding:7px 12px;box-shadow:0 3px 8px rgba(0,0,0,.05)">${x}</div>`).join('')}
+  </div>
+  <div class="abs hand" style="left:46px;top:530px;width:440px;font-size:18px;color:var(--green)">off the clock: 🎮 GTA 5, ⚔️ Ghost of Tsushima, 🤼 WWE</div>
+</div>`,
+
+endR: () => `
+<div class="pg" style="background:#262522;color:#f4efe4">
+  <div class="np" style="left:40px;right:40px;top:40px">
+    <div class="vinyl"><i></i></div>
+    <div class="ti"><span>CURRENTLY ON REPEAT 🎧</span><b>you.</b><em>pryme!</em></div>
+    <div class="eqs"><i></i><i></i><i></i></div>
+    <button class="playbtn" data-song aria-label="Play you. by pryme!"><svg class="pi" viewBox="0 0 10 10"><path d="M1 0 L10 5 L1 10Z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 10 10"><path d="M1 0h3v10H1zM6 0h3v10H6z" fill="currentColor"/></svg><span class="lbl">Play</span></button>
+  </div>
+  <div class="abs mono" style="left:40px;top:150px;font-size:10.5px;letter-spacing:.12em;color:#9a958a">THINGS I WANT TO DO ✨</div>
+  <div class="abs" style="left:40px;right:40px;top:172px;display:grid;gap:7px;font-size:12.5px">
+    ${['📈&nbsp; Take a channel to 1 million subscribers','💰&nbsp; Own a big performance marketing budget, end to end','🚀&nbsp; Launch a brand from zero to its first 10,000 customers','🎸&nbsp; Learn the guitar (still on the list)'].map((x,i)=>`<div class="pop" style="animation-delay:${.3+i*.1}s;background:#33312d;border:1px solid #45423c;border-radius:6px;padding:8px 12px;color:#e9e4d8">${x}</div>`).join('')}
+  </div>
+  <div class="abs serif" style="left:40px;right:40px;top:368px;font-size:28px;line-height:1.1">Let's grow something together. Chai and Maggi on me. ☕🍜</div>
+  <div class="abs" style="left:40px;top:470px;display:flex;flex-wrap:wrap;gap:8px;right:40px">
+    <a class="btn" style="background:#f4efe4;color:#262522" href="mailto:priyamuttam9@gmail.com">SAY HI 👋</a>
+    <a class="btn" style="background:#0a66c2" href="https://www.linkedin.com/in/priyam-uttam-935722267/" target="_blank">LINKEDIN ↗</a>
+    <a class="btn" style="background:#3a3936" href="resume/">RESUME →</a>
+  </div>
+  <div class="abs mono" style="left:40px;bottom:24px;font-size:10.5px;color:#77736a">priyamuttam9@gmail.com</div>
+</div>`,
+};
+
+/* ---------- case studies (edit freely: the "how" parts are drafts) ---------- */
+const CASES = {
+'yt-network': {
+  kicker: 'Adda247 · YouTube', title: 'Five channels, one playbook',
+  line: 'Running five YouTube channels for Adda247, two of them regional, at ~30 lakh views a month combined.',
+  meta: [['MY ROLE', 'Marketing & Growth, Adda247'], ['CHANNELS', 'Adda247 Skills, Skills Academy, PrepInsta, Skills Odia, Marathi'], ['ALSO RUN', 'LinkedIn and Instagram'], ['TIMELINE', 'July 2025 → now']],
+  glance: [['~30L', 'views a month, all channels'], ['5', 'channels managed'], ['2', 'dead channels brought back']],
+  problem: ['Adda247 had several YouTube channels, each for a different audience. Some were active, two had gone quiet, and two spoke to regional audiences in Odia and Marathi.', 'One content plan for all of them would have pleased nobody.'],
+  users: ['Learners looking for skills and career content on YouTube.', 'Regional viewers who prefer to learn in Odia or Marathi.'],
+  insight: 'Each channel is its own audience. Treat them like one brand with one plan, and you flatten all five.',
+  goals: ['Every channel publishing again.', 'More views month on month.', 'Dormant channels brought back to life.'],
+  decisions: [
+    ['Give every channel its own plan', 'Each channel gets content made for its own audience, instead of one post copied everywhere.', 'More planning work across five channels.'],
+    ['Fix the dormant channels first', 'Skills Academy and PrepInsta already had subscribers but no activity. Restarting them was the fastest path to growth.', null],
+    ['Regional channels in regional languages', 'Odia and Marathi channels speak to viewers in their own language.', null],
+    ['Let the numbers pick the next video', 'Channel analytics decide what to make more of and what to drop.', null],
+  ],
+  built: ['Ran 5 YouTube channels: planning, publishing and performance tracking', 'Revived Adda247 Skills Academy and restarted PrepInsta', 'Shared performance reports with internal stakeholders'],
+  results: ['~30 lakh views a month across all five channels.', 'Two dead channels turned into two of the strongest, at roughly 3 lakh views a month each.'],
+  next: ['Cross-promote between channels so viewers find the next one.', 'Turn long videos into Shorts, LinkedIn posts and Instagram reels.'],
+  lesson: 'Five channels is five conversations, not one broadcast.',
+},
+'skills-academy': {
+  kicker: 'Channel revival', title: 'Adda247 Skills Academy',
+  line: 'A channel that had been dead for a year, back to lakhs of views a month in six weeks.',
+  meta: [['MY ROLE', 'Owned the channel end to end'], ['STARTING POINT', '2–3K views a month, inactive for a year'], ['TIME TAKEN', '1.5 months'], ['PLATFORM', 'YouTube']],
+  glance: [['2–3K', 'views a month before'], ['2.5–3L', 'views a month after'], ['~100x', 'growth in 1.5 months']],
+  problem: ['For a full year, Adda247 Skills Academy was a dead channel, pulling only 2–3K views a month.', 'It still had subscribers and a name people knew. It just wasn\'t giving anyone a reason to watch.'],
+  insight: 'The channel didn\'t need a rebrand. It needed to show up again, consistently, with videos its audience was already looking for.',
+  goals: ['Get the channel publishing again.', 'Win back the audience it already had.', 'Grow views month on month.'],
+  decisions: [
+    ['Restart, don\'t rebrand', 'Kept the channel and its audience, and focused on publishing again.', 'Slower than a splashy relaunch, but nothing to rebuild.'],
+    ['Make what people search for', 'Planned videos around topics the audience was already looking for.', null],
+    ['Check the numbers, then double down', 'Tracked which videos worked and made more of those.', null],
+  ],
+  built: ['Took over a channel that had been inactive for a year', 'Planned and published content again', 'Tracked performance and adjusted the plan'],
+  results: ['From 2–3K to 2.5–3 lakh views a month in 1.5 months, about 100x.'],
+  next: ['Keep the momentum with a steady publishing calendar.', 'Use Shorts to pull new viewers into long videos.'],
+  lesson: 'A quiet channel isn\'t dead. It\'s waiting for a reason to come back.',
+},
+prepinsta: {
+  kicker: 'Channel revival', title: 'PrepInsta',
+  line: 'A dormant channel, restarted and back to around 3 lakh views a month.',
+  meta: [['MY ROLE', 'Restarted and ran the channel'], ['STARTING POINT', 'Dormant'], ['PLATFORM', 'YouTube']],
+  glance: [['~3L', 'views a month now'], ['2nd', 'channel revived with the same playbook']],
+  problem: ['PrepInsta had gone quiet too. An audience was there, but the channel had stopped publishing.'],
+  insight: 'If a playbook worked once, run it again. Skills Academy proved the approach, so PrepInsta got the same treatment.',
+  decisions: [
+    ['Reuse what worked', 'Applied the same restart approach that brought Skills Academy back.', null],
+    ['Publish consistently', 'Made the channel active again on a steady rhythm.', null],
+  ],
+  built: ['Restarted the channel', 'Planned and published content', 'Tracked views and adjusted'],
+  results: ['Around 3 lakh views a month.'],
+  lesson: 'The second revival is faster. You already know what works.',
+},
+linkedin: {
+  kicker: 'Adda247 · LinkedIn', title: 'LinkedIn page growth',
+  line: 'The Adda247 company page, from 5,000 to 7,000+ followers in two months, with double the usual impressions.',
+  meta: [['MY ROLE', 'Ran the company page'], ['TIMELINE', '2 months'], ['PLATFORM', 'LinkedIn']],
+  glance: [['5K → 7K+', 'followers in 2 months'], ['+40%', 'follower growth'], ['2x', 'the usual impressions']],
+  problem: ['The company page had an audience of 5,000 but wasn\'t growing fast, and posts reached about as many people as they always had.'],
+  insight: 'LinkedIn rewards consistency and posts people want to engage with. Reach comes first, followers follow.',
+  decisions: [
+    ['Post with a plan', 'Planned posts ahead instead of posting when something came up.', null],
+    ['Write for the feed', 'Posts made to be read and engaged with in the feed, not just announcements.', null],
+    ['Watch impressions and follows', 'Used LinkedIn analytics to see what worked and post more of it.', null],
+  ],
+  built: ['Planned and published company page content', 'Tracked impressions and follower growth', 'Reported results to internal stakeholders'],
+  results: ['5,000 → 7,000+ followers in 2 months (+40%).', '2x the usual impressions over the same period.'],
+  next: ['Repurpose YouTube content into LinkedIn posts and carousels.'],
+  lesson: 'Impressions are borrowed. Followers are earned.',
+},
+reactivation: {
+  kicker: 'Performance marketing · Adda247', title: 'Lead reactivation',
+  line: 'Turning cold and dead leads into paying customers: ~₹15 lakh a month in revenue, run together with the performance marketing team.',
+  meta: [['MY ROLE', 'Co-ran the program with the performance marketing team'], ['PROGRAMS', 'Tech, BFSI, Online Degree'], ['CHANNELS', 'WhatsApp and email']],
+  glance: [['~₹15L', 'revenue a month'], ['7–15%', 'of cold leads convert each month'], ['3', 'programs: Tech, BFSI, Online Degree']],
+  problem: ['Every program builds up leads who showed interest once and then went quiet.', 'Those leads were already paid for, and nobody was talking to them.'],
+  insight: 'A cold lead still knows who you are. Reaching back out with the right message is cheaper than buying a new lead.',
+  goals: ['Bring cold and dead leads back into the funnel.', 'Convert them into paying customers.', 'Make it a steady monthly revenue stream.'],
+  decisions: [
+    ['Reactivate before buying more leads', 'Treat the existing lead base as the first source of revenue.', null],
+    ['Use WhatsApp and email', 'Reach leads on the channels they already check, with follow-ups.', null],
+    ['Measure it every month', 'Track conversion and revenue monthly, and keep the messages that work.', null],
+  ],
+  built: ['Ran reactivation campaigns over WhatsApp and email', 'Worked across the Tech, BFSI and Online Degree programs', 'Tracked conversion and revenue month by month'],
+  results: ['~₹15 lakh a month in revenue from reactivated leads.', '7–15% of cold leads converting each month.'],
+  next: ['Segment leads by how long they have been cold, and test a different offer for each group.'],
+  lesson: 'The cheapest lead is the one you already have.',
+},
+};
+
+/* spreads: [left, right, dot label, hash] */
+const spreads = [
+  [null,'cover','Cover','cover'],
+  ['id','about','About me','about'],
+  ['ytL','ytR','YouTube','youtube'],
+  ['liL','liR','LinkedIn + Instagram','linkedin'],
+  ['campL','campR','Campaigns','campaigns'],
+  ['revnL','revnR','Results','results'],
+  ['endL','endR','About me + say hi','hi'],
+];
+/* single-page sequence for phones */
+const singles = spreads.flatMap(([l, r, label, h]) => [l, r].filter(Boolean).map(k => [k, label, h]));
+
+const $ = id => document.getElementById(id);
+const book = $('book'), Ls = $('L'), Rs = $('R'), dots = $('dots');
+let mobile = false, i = 0, busy = false, queued = 0;
+const done = () => { busy = false; if (queued) { const d = queued; queued = 0; flip(d); } };
+
+/* Build each page once and reuse the same element. Rebuilding pages on every
+   flip re-decoded images and restarted animations, which is what made flips lag. */
+const cache = {};
+function node(k){
+  if (!k) { const e = document.createElement('div'); e.className = 'pw'; e.innerHTML = '<div class="pg empty"></div>'; return e; }
+  if (!cache[k]) { const w = document.createElement('div'); w.className = 'pw'; w.innerHTML = pages[k](); cache[k] = w; }
+  return cache[k];
+}
+/* intro animations play once per page, then the page is "settled" so moving it never replays them */
+function settleSoon(el){ if (!el.classList.contains('settled') && !el._t) el._t = setTimeout(() => el.classList.add('settled'), 1600); }
+const settleNow = el => el.classList.add('settled');
+function put(slot, k){ const n = node(k); slot.replaceChildren(n); settleSoon(n); return n; }
+
+function count(){ return mobile ? singles.length : spreads.length; }
+function renderDots(){
+  dots.innerHTML = '';
+  spreads.forEach((s, j) => { const b = document.createElement('button'); b.innerHTML = `<span>${s[2]}</span>`; b.setAttribute('aria-label', s[2]); b.onclick = () => go(mobile ? singles.findIndex(x => x[2] === s[3]) : j); dots.appendChild(b); });
+}
+function syncUI(){
+  const sp = mobile ? spreads.findIndex(s => s[3] === singles[i][2]) : i;
+  [...dots.children].forEach((d, j) => d.classList.toggle('on', j === sp));
+  $('prev').disabled = i === 0; $('next').disabled = i === count() - 1;
+  history.replaceState(null, '', '#' + (mobile ? singles[i][2] : spreads[i][3]));
+  if (!mobile) { book.classList.toggle('shift-l', !spreads[i][0]); book.classList.toggle('shift-r', !spreads[i][1]); }
+  else book.classList.remove('shift-l', 'shift-r');
+}
+function paint(){
+  if (mobile) { put(Ls, singles[i][0]); Rs.replaceChildren(); }
+  else { put(Ls, spreads[i][0]); put(Rs, spreads[i][1]); }
+  syncUI();
+}
+function face(cls, n){ const f = document.createElement('div'); f.className = 'face ' + cls; f.appendChild(n); return f; }
+
+function flip(dir, target){
+  if (csOpen) return;
+  if (busy) { if (target == null) queued = dir; return; }
+  const to = target ?? i + dir;
+  if (to < 0 || to >= count() || to === i) return;
+  if (reduce) { i = to; paint(); return; }
+  busy = true;
+  const fwd = to > i, leaf = document.createElement('div');
+  if (!mobile) {
+    const cur = spreads[i], nxt = spreads[to];
+    leaf.className = 'leaf ' + (fwd ? 'next' : 'prev');
+    const a = node(fwd ? cur[1] : cur[0]), b = node(fwd ? nxt[0] : nxt[1]);
+    settleNow(a); settleNow(b);
+    leaf.append(face('front', a), face('back', b));
+    if (fwd) put(Rs, nxt[1]); else put(Ls, nxt[0]);
+    i = to; book.appendChild(leaf); syncUI();
+    requestAnimationFrame(() => requestAnimationFrame(() => leaf.style.transform = `rotateY(${fwd ? -180 : 180}deg)`));
+    leaf.addEventListener('transitionend', () => { (fwd ? Ls : Rs).replaceChildren(b); leaf.remove(); done(); }, {once:true});
+  } else {
+    leaf.className = 'leaf next'; leaf.style.left = '0';
+    leaf.style.transition = 'transform .55s cubic-bezier(.3,.1,.2,1), opacity .55s';
+    if (fwd) {
+      const a = node(singles[i][0]); settleNow(a);
+      leaf.append(face('front', a)); i = to; put(Ls, singles[i][0]); book.appendChild(leaf);
+      requestAnimationFrame(() => requestAnimationFrame(() => { leaf.style.transform = 'rotateY(-100deg)'; leaf.style.opacity = '0'; }));
+      leaf.addEventListener('transitionend', e => { if (e.propertyName !== 'transform') return; leaf.remove(); done(); });
+    } else {
+      i = to; const b = node(singles[i][0]); settleNow(b);
+      leaf.append(face('front', b)); leaf.style.transform = 'rotateY(-100deg)'; leaf.style.opacity = '0'; book.appendChild(leaf);
+      requestAnimationFrame(() => requestAnimationFrame(() => { leaf.style.transform = 'none'; leaf.style.opacity = '1'; }));
+      leaf.addEventListener('transitionend', e => { if (e.propertyName !== 'transform') return; Ls.replaceChildren(b); leaf.remove(); done(); });
+    }
+    syncUI();
+  }
+}
+const go = j => { if (j === i || j < 0) return; if (Math.abs(j - i) > 1) { i = j; paint(); } else flip(j > i ? 1 : -1, j); };
+
+$('next').onclick = () => flip(1); $('prev').onclick = () => flip(-1);
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && csOpen) { closeCase(); return; }
+  if (csOpen) return;
+  if (e.key === 'ArrowRight') flip(1); if (e.key === 'ArrowLeft') flip(-1);
+});
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-case]'); if (c) { openCase(c.dataset.case); return; }
+  const sg = e.target.closest('[data-song]'); if (sg) { toggleSong(); return; }
+  if (e.target.closest('[data-next]')) { flip(1); return; }
+  const g = e.target.closest('[data-go]'); if (!g) return; const s = +g.dataset.go; go(mobile ? singles.findIndex(x => x[2] === spreads[s][3]) : s);
+});
+/* swipe */
+let tx = null;
+addEventListener('touchstart', e => { if (!csOpen) tx = e.touches[0].clientX; }, {passive:true});
+addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) flip(d < 0 ? 1 : -1); tx = null; });
+/* cycle phone screens, only on visible pages and never mid-flip */
+setInterval(() => { if (reduce || busy || document.hidden) return; book.querySelectorAll('.slot .cyc').forEach(c => { const im = [...c.querySelectorAll('img')], k = im.findIndex(x => x.classList.contains('on')); im[k].classList.remove('on'); im[(k + 1) % im.length].classList.add('on'); }); }, 2400);
+
+/* ---------- case studies ---------- */
+const csEl = $('cs'), csTabs = $('cstabs'), csBody = $('csbody');
+let csOpen = false, csLast = null;
+const csOrder = Object.keys(CASES);
+csTabs.innerHTML = '<div class="t">CASE STUDIES</div>' + csOrder.map(k => `<button data-tab="${k}"><b>${CASES[k].title}</b><small>${CASES[k].kicker}</small></button>`).join('');
+csTabs.addEventListener('click', e => { const t = e.target.closest('[data-tab]'); if (t) showCase(t.dataset.tab); });
+function list(a){ return `<ul class="b">${a.map(x => `<li>${x}</li>`).join('')}</ul>`; }
+function showCase(k){
+  const c = CASES[k]; if (!c) return;
+  [...csTabs.querySelectorAll('[data-tab]')].forEach(b => b.classList.toggle('on', b.dataset.tab === k));
+  const nx = csOrder[(csOrder.indexOf(k) + 1) % csOrder.length];
+  csBody.innerHTML = `
+    <div class="ck">${c.kicker.toUpperCase()}</div>
+    <h1>${c.title}</h1>
+    <p class="line">${c.line}</p>
+    ${c.links ? `<div class="cslinks">${c.links.map(([t, u]) => `<a href="${u}" target="_blank">${t} ↗</a>`).join('')}</div>` : ''}
+    <div class="meta">${c.meta.map(([a, b]) => `<div><span>${a}</span>${b}</div>`).join('')}</div>
+    ${c.glance ? `<div class="glance">${c.glance.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>` : ''}
+    <section class="sec2"><h2>THE PROBLEM</h2>${c.problem.map(x => `<p>${x}</p>`).join('')}${c.pains ? list(c.pains) : ''}</section>
+    ${c.users ? `<section class="sec2"><h2>WHO IT'S FOR</h2>${list(c.users)}</section>` : ''}
+    <section class="sec2"><h2>THE INSIGHT</h2><div class="insight">${c.insight}</div></section>
+    ${c.goals ? `<section class="sec2"><h2>WHAT SUCCESS LOOKS LIKE</h2>${list(c.goals)}</section>` : ''}
+    <section class="sec2"><h2>HOW I APPROACHED IT</h2><div class="dec">${c.decisions.map(([t, w, o], n) => `<div><h3><i>0${n + 1}</i>${t}</h3><p>${w}</p>${o ? `<p class="to"><b>TRADE-OFF</b>${o}</p>` : ''}</div>`).join('')}</div></section>
+    <section class="sec2"><h2>WHAT I DID</h2>${list(c.built)}</section>
+    <section class="sec2"><h2>RESULTS</h2>${list(c.results)}</section>
+    ${c.next ? `<section class="sec2"><h2>WHAT I'D DO NEXT</h2>${list(c.next)}</section>` : ''}
+    ${c.lesson ? `<section class="sec2"><h2>LESSON</h2><p class="lesson">${c.lesson}</p></section>` : ''}
+    <button class="nextcs" data-tab-next="${nx}">Next case study: <b>${CASES[nx].title}</b> →</button>`;
+  csBody.scrollTop = 0;
+  csBody.querySelector('.nextcs').onclick = () => showCase(nx);
+}
+function openCase(k){
+  csLast = document.activeElement; showCase(k); csOpen = true;
+  csEl.classList.add('open'); csEl.setAttribute('aria-hidden', 'false'); document.body.classList.add('cs-on');
+  setTimeout(() => $('csx').focus(), 50);
+}
+function closeCase(){
+  csOpen = false; csEl.classList.remove('open'); csEl.setAttribute('aria-hidden', 'true'); document.body.classList.remove('cs-on');
+  csLast && csLast.focus && csLast.focus();
+}
+$('csx').onclick = closeCase;
+csEl.addEventListener('click', e => { if (e.target === csEl) closeCase(); });
+
+/* ---------- song: "you." by pryme!, played through YouTube ---------- */
+const SONG = '5_Z0e0l_Snw';
+let yt = null, ytReady = false, wantPlay = false, apiLoading = false;
+function loadYT(){
+  if (apiLoading) return; apiLoading = true;
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player('ytp', { videoId: SONG, width: 200, height: 113,
+      playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: SONG },
+      events: {
+        onReady: () => { ytReady = true; if (wantPlay) yt.playVideo(); },
+        onStateChange: e => { const on = e.data === 1 || e.data === 3; document.body.classList.toggle('playing', e.data === 1); if (on) $('mp').classList.add('show'); setSongLabels(e.data === 1); }
+      } });
+  };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+}
+function setSongLabels(on){ document.querySelectorAll('[data-song] .lbl').forEach(l => l.textContent = on ? 'Pause' : 'Play'); }
+function toggleSong(){
+  $('mp').classList.add('show');
+  if (!ytReady) { wantPlay = true; loadYT(); return; }
+  const st = yt.getPlayerState(); if (st === 1) yt.pauseVideo(); else yt.playVideo();
+}
+$('mpx').onclick = () => { if (ytReady) yt.pauseVideo(); $('mp').classList.remove('show'); };
+/* warm up the player quietly so the first tap plays straight away */
+addEventListener('load', () => setTimeout(loadYT, 2500));
+
+/* fit the book to the window */
+function fit(){
+  const wasMobile = mobile;
+  mobile = innerWidth < 820;
+  document.body.classList.toggle('mobile', mobile);
+  const W = mobile ? 520 : 1040, H = 600;
+  const aw = mobile ? innerWidth - 24 : innerWidth - 220, ah = innerHeight - (mobile ? 190 : 150);
+  const s = Math.min(1.15, aw / W, ah / H);
+  $('scaler').style.transform = `translate(-50%,-50%) scale(${s})`;
+  if (wasMobile !== mobile) {
+    const hash = location.hash.slice(1);
+    i = mobile ? Math.max(0, singles.findIndex(x => x[2] === hash)) : Math.max(0, spreads.findIndex(x => x[3] === hash));
+    renderDots(); paint();
+  }
+}
+mobile = null; fit(); addEventListener('resize', fit);
+/* build every page ahead of time while the browser is idle, and decode its images,
+   so the first flip to a page doesn't stall */
+const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
+const warm = document.createElement('div'); warm.className = 'warm'; book.appendChild(warm);
+let wq = Object.keys(pages);
+function warmNext(){
+  const k = wq.shift(); if (!k) { warm.remove(); return; }
+  const n = node(k);
+  if (!n.isConnected) { warm.appendChild(n); n.querySelectorAll('img').forEach(im => im.decode && im.decode().catch(() => {})); requestAnimationFrame(() => { if (n.parentNode === warm) n.remove(); idle(warmNext); }); }
+  else idle(warmNext);
+}
+idle(warmNext);
+</script>
+</body>
+</html>
