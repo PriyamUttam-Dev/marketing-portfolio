@@ -40,10 +40,10 @@ img{display:block}
 /* stage */
 .stage{position:fixed;inset:64px 0 70px}
 .scaler{position:absolute;left:50%;top:50%;transform-origin:center center}
-.book{position:relative;width:1040px;height:600px;perspective:2600px;transition:transform .9s var(--ease)}
+.book{position:relative;width:1040px;height:600px;perspective:2600px;transform:translateX(0);will-change:transform;transition:transform .7s cubic-bezier(.3,.1,.2,1)}
 .book.shift-l{transform:translateX(-260px)}
 .book.shift-r{transform:translateX(260px)}
-.shadow{position:absolute;left:4%;right:4%;bottom:-34px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.18),transparent);filter:blur(6px);transition:left .9s var(--ease),right .9s var(--ease)}
+.shadow{position:absolute;left:4%;right:4%;bottom:-34px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.18),transparent);filter:blur(6px);transition:left .7s cubic-bezier(.3,.1,.2,1),right .7s cubic-bezier(.3,.1,.2,1)}
 .book.shift-l .shadow{left:52%}.book.shift-r .shadow{right:52%}
 .slot{position:absolute;top:0;width:520px;height:600px}
 .slot.L{left:0}.slot.R{left:520px}
@@ -523,7 +523,7 @@ endR: () => `
   </div>
   <div class="abs mono" style="left:40px;top:150px;font-size:10.5px;letter-spacing:.12em;color:#9a958a">THINGS I WANT TO DO ✨</div>
   <div class="abs" style="left:40px;right:40px;top:172px;display:grid;gap:7px;font-size:12.5px">
-    ${['📈&nbsp; Take a channel to 1 million subscribers','💰&nbsp; Own a big performance marketing budget, end to end','🚀&nbsp; Launch a brand from zero to its first 10,000 customers','🎸&nbsp; Learn the guitar (still on the list)'].map((x,i)=>`<div class="pop" style="animation-delay:${.3+i*.1}s;background:#33312d;border:1px solid #45423c;border-radius:6px;padding:8px 12px;color:#e9e4d8">${x}</div>`).join('')}
+    ${['📈&nbsp; Take a channel to 10 million subscribers','💰&nbsp; Own a big performance marketing budget, end to end','🚀&nbsp; Launch a brand from zero to its first 10,000 customers','🎸&nbsp; Learn the guitar (still on the list)'].map((x,i)=>`<div class="pop" style="animation-delay:${.3+i*.1}s;background:#33312d;border:1px solid #45423c;border-radius:6px;padding:8px 12px;color:#e9e4d8">${x}</div>`).join('')}
   </div>
   <div class="abs serif" style="left:40px;right:40px;top:368px;font-size:28px;line-height:1.1">Let's grow something together. Chai and Maggi on me. ☕🍜</div>
   <div class="abs" style="left:40px;top:470px;display:flex;flex-wrap:wrap;gap:8px;right:40px">
